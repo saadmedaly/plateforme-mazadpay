@@ -72,7 +72,8 @@
       <div class="legal__toc">
         <strong data-i18n="da_toc">محتويات الصفحة</strong>
         <a href="#d1" data-i18n="da_h1">الحذف من داخل التطبيق</a>
-        <a href="#d2" data-i18n="da_h2">طلب الحذف من خارج التطبيق</a>
+        <a href="#dw" data-i18n="dw_h">حذف الحساب من هذه الصفحة</a>
+        <a href="#d2" data-i18n="da_h2">إذا تعذّر عليك تسجيل الدخول</a>
         <a href="#d3" data-i18n="da_h3">ما يمنع الحذف مؤقتًا</a>
         <a href="#d4" data-i18n="da_h4">البيانات التي تُحذف</a>
         <a href="#d5" data-i18n="da_h5">البيانات التي نحتفظ بها</a>
@@ -87,12 +88,44 @@
         <li data-i18n="da_l1c">أكّد الحذف. يُغلق الحساب فورًا وتنتهي جميع جلسات الدخول.</li>
       </ol>
 
-      <h2 id="d2" data-i18n="da_h2">طلب الحذف من خارج التطبيق</h2>
-      <p data-i18n="da_p2">إذا لم يعد التطبيق مثبتًا لديك أو لا تستطيع الدخول إلى حسابك:</p>
+      <h2 id="dw" data-i18n="dw_h">حذف الحساب من هذه الصفحة</h2>
+      <p data-i18n="dw_p">لا تحتاج إلى التطبيق: سجّل الدخول هنا برقم هاتفك وكلمة المرور (أو الرمز السري PIN للحسابات القديمة)، ثم أكّد الحذف. يُحذف الحساب بالطريقة نفسها المتبعة داخل التطبيق.</p>
+      <div class="da-box">
+        <form id="dw-form" novalidate>
+          <label for="dw-country" data-i18n="dw_country">الدولة</label>
+          <select id="dw-country" dir="ltr">
+            <option value="MR">Mauritanie / موريتانيا (+222)</option>
+            <option value="SN">Sénégal (+221)</option>
+            <option value="MA">Maroc (+212)</option>
+            <option value="TN">Tunisie (+216)</option>
+          </select>
+          <label for="dw-phone" data-i18n="dw_phone">رقم الهاتف المسجّل في الحساب</label>
+          <input id="dw-phone" type="tel" inputmode="tel" autocomplete="username" maxlength="20" dir="ltr" required />
+          <label for="dw-pass" data-i18n="dw_pass">كلمة المرور أو الرمز السري (PIN)</label>
+          <input id="dw-pass" type="password" autocomplete="current-password" maxlength="72" dir="ltr" required />
+          <button id="dw-signin" class="btn btn--primary" type="submit" data-i18n="dw_signin">التحقق من الحساب</button>
+          <p class="da-note" data-i18n="dw_note">تُرسل بياناتك مرة واحدة عبر اتصال مشفّر إلى خادم مزاد باي فقط، ولا تُحفظ في هذه الصفحة ولا في أي سجل. عدد المحاولات محدود لحماية حسابك.</p>
+        </form>
+        <div id="dw-confirm" hidden>
+          <p><span data-i18n="dw_found">تم التحقق من الحساب المرتبط بالرقم</span> <strong id="dw-masked" dir="ltr"></strong></p>
+          <p class="da-warn" data-i18n="dw_warn">الحذف نهائي ولا يمكن التراجع عنه: تُمحى بياناتك الشخصية، وتُغلق كل جلسات الدخول، ولن تتمكن من استعادة الحساب. تبقى السجلات المالية محفوظة دون بياناتك الشخصية كما هو موضح أدناه.</p>
+          <label class="da-check"><input type="checkbox" id="dw-ack" /> <span data-i18n="dw_ack">أفهم أن حذف حسابي نهائي، وأريد حذفه الآن.</span></label>
+          <button id="dw-delete" class="btn da-danger" type="button" disabled data-i18n="dw_delete">حذف حسابي نهائيًا</button>
+          <button id="dw-cancel" class="btn btn--ghost" type="button" data-i18n="dw_cancel">إلغاء</button>
+          <p class="da-note" data-i18n="dw_expire">لديك 10 دقائق لتأكيد الحذف، وإلا فسجّل الدخول من جديد.</p>
+        </div>
+        <div id="dw-done" hidden>
+          <p class="da-ok" data-i18n="dw_done">تم حذف حسابك. أُغلقت جميع جلسات الدخول، ويمكنك إغلاق هذه الصفحة.</p>
+        </div>
+        <p id="dw-msg" class="da-msg" role="alert" aria-live="polite"></p>
+      </div>
+
+      <h2 id="d2" data-i18n="da_h2">إذا تعذّر عليك تسجيل الدخول</h2>
+      <p data-i18n="da_p2">إذا نسيت كلمة المرور أو لم يعد رقمك متاحًا:</p>
       <ol>
         <li data-i18n="da_l2a">أرسل بريدًا إلكترونيًا إلى <a href="mailto:mazadpay@gmail.com?subject=طلب حذف حساب" style="color:var(--blue);font-weight:700" dir="ltr">mazadpay@gmail.com</a> بعنوان «طلب حذف حساب»، واذكر فيه رقم الهاتف المسجّل في حسابك.</li>
-        <li data-i18n="da_l2b">لا نكتفي بتطابق الرقم أو البريد: يرسل نظامنا تلقائيًا رمز تأكيد للحذف إلى رقم الهاتف المسجّل في حسابك عبر واتساب، أو إلى بريدك الإلكتروني المسجّل، ولا يطّلع عليه موظفو الدعم. أعِد إلينا الرمز في ردّك على رسالتنا لتأكيد الطلب. الرمز صالح 24 ساعة ولطلب واحد، ولا يصلح لتسجيل الدخول. إذا تغيّر بريدك المسجّل أو أُعيد تعيين كلمة مرورك عن طريق الدعم خلال آخر 30 يومًا، فلا يمكن تأكيد الطلب من خارج التطبيق قبل مرور هذه المدة.</li>
-        <li data-i18n="da_l2c">بعد استلام الرمز الصحيح نحذف الحساب بالطريقة نفسها المتبعة داخل التطبيق، ونخبرك بالنتيجة، أو بما يجب إنهاؤه أولًا إن وُجد التزام مفتوح.</li>
+        <li data-i18n="da_l2b">لا تُرسل إلينا كلمة المرور أو الرمز السري أو أي رمز تحقق، لا بالبريد ولا عبر واتساب: لن نطلبها منك أبدًا. لا نحذف أي حساب قبل التأكد من أن الطلب صادر من صاحبه، وسيردّ عليك فريق الدعم بالطريقة المتاحة لإثبات ذلك.</li>
+        <li data-i18n="da_l2c">بعد التأكد نحذف الحساب بالطريقة نفسها المتبعة داخل التطبيق، ونخبرك بالنتيجة، أو بما يجب إنهاؤه أولًا إن وُجد التزام مفتوح.</li>
       </ol>
       <p><a href="mailto:mazadpay@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%AD%D8%B0%D9%81%20%D8%AD%D8%B3%D8%A7%D8%A8" class="btn btn--primary" data-i18n="da_btn">إرسال طلب الحذف بالبريد</a></p>
 
@@ -143,7 +176,7 @@
       <p data-i18n="da_p6b">لحذف بيانات أخرى، راسلنا على البريد أعلاه.</p>
 
       <h2 id="d7" data-i18n="da_h7">تنبيه أمني</h2>
-      <p data-i18n="da_p7">لن نطلب منك أبدًا رمزك السري (PIN) أو كلمة المرور أو رمز التحقق (OTP) لحذف حسابك. لا تشاركها مع أي شخص، حتى لو قال إنه من فريق مزاد باي.</p>
+      <p data-i18n="da_p7">لن نطلب منك أبدًا كلمة المرور أو الرمز السري (PIN) أو رمز التحقق (OTP) عبر البريد أو واتساب أو الهاتف. أدخلها فقط في التطبيق أو في هذه الصفحة على mazadpay.com، ولا تشاركها مع أي شخص حتى لو قال إنه من فريق مزاد باي.</p>
     </div>
   </div>
 </main>
@@ -200,7 +233,8 @@
 </footer>
 
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
-<script src="js/i18n.js?v=3"></script>
+<script src="js/i18n.js?v=4"></script>
 <script src="js/main.js"></script>
+<script src="js/delete-account.js"></script>
 </body>
 </html>
