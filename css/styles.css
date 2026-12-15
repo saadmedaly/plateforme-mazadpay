@@ -330,3 +330,20 @@ html.reveal-safe .reveal { opacity: 1 !important; transform: none !important; tr
   .auctions-cta { padding: 22px 16px; }
   .apk-modal__inner { padding: 30px 20px; }
 }
+
+/* delete-account: sign-in and confirm */
+.da-box { background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--r); padding: 22px 24px; margin: 8px 0 20px; }
+.da-box label { display: block; font-weight: 700; font-size: 14.5px; color: var(--ink); margin: 12px 0 6px; }
+.da-box input[type=tel], .da-box input[type=password], .da-box select { width: 100%; max-width: 420px; height: 46px; padding: 0 14px; border: 1px solid var(--line-2); border-radius: var(--r-sm); background: #fff; color: var(--ink); font-size: 16px; }
+.da-box input:focus, .da-box select:focus { outline: 2px solid var(--blue-200); border-color: var(--blue); }
+.da-box .btn { margin-top: 16px; }
+.da-box .btn[disabled] { opacity: .5; cursor: not-allowed; transform: none; }
+.legal__body .da-box p.da-note { font-size: 14px; color: var(--muted); margin: 12px 0 0; }
+.da-check { display: flex !important; gap: 10px; align-items: flex-start; font-weight: 600 !important; }
+.da-check input { margin-top: 6px; width: 18px; height: 18px; flex: none; }
+.legal__body p.da-warn { background: var(--warn-50); border: 1px solid var(--warn); border-radius: var(--r-sm); padding: 12px 14px; color: var(--ink); }
+.da-danger { background: #c62828; color: #fff; }
+.da-danger:hover:not([disabled]) { background: #a61f1f; }
+.legal__body p.da-msg { margin: 14px 0 0; font-weight: 600; min-height: 1px; }
+.legal__body p.da-msg--err { color: #b42318; }
+.legal__body p.da-ok { background: var(--green-50); border: 1px solid var(--green); border-radius: var(--r-sm); padding: 14px 16px; color: var(--ink); font-weight: 600; }

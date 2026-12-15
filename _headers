@@ -7,6 +7,24 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; frame-ancestors 'none'
 
+# delete-account: the sign-in form may reach exactly one API server.
+# Only the official domain may reach production; every preview reaches
+# only the test server. Any other host keeps connect-src 'none'.
+https://mazadpay.com/delete-account*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://mazadpay-re73.onrender.com; frame-ancestors 'none'; form-action 'none'; base-uri 'self'
+  Cache-Control: no-store
+
+https://www.mazadpay.com/delete-account*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://mazadpay-re73.onrender.com; frame-ancestors 'none'; form-action 'none'; base-uri 'self'
+  Cache-Control: no-store
+
+https://:branch.mazadpay-site.pages.dev/delete-account*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://mazadpay-validation-backend.onrender.com; frame-ancestors 'none'; form-action 'none'; base-uri 'self'
+  Cache-Control: no-store
+
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
