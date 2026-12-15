@@ -68,6 +68,11 @@
   function busy(btn, on) { btn.disabled = on; btn.setAttribute("aria-busy", on ? "true" : "false"); }
 
   document.addEventListener("DOMContentLoaded", function () {
+    var year = document.getElementById("year");
+    if (year) year.textContent = String(new Date().getFullYear());
+    document.querySelectorAll("form.header__search").forEach(function (f) {
+      f.addEventListener("submit", function (e) { e.preventDefault(); });
+    });
     form = document.getElementById("dw-form");
     if (!form) return;
     confirmBox = document.getElementById("dw-confirm");
