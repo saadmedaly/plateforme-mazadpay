@@ -1,5 +1,5 @@
 /* ============================================================
-   MazadPay — i18n (Arabic default / French)
+   MazadPay — i18n (Arabic default / French; English on pages that declare it)
    Markup uses data-i18n="key". Values may contain inline HTML.
    ============================================================ */
 window.I18N = {
@@ -405,6 +405,195 @@ window.I18N = {
   }
 };
 
+/* ---- account deletion page (ar / fr / en) ---- */
+Object.assign(window.I18N.ar, {
+ "da_eyebrow": "حذف الحساب",
+ "da_title": "حذف حساب مزاد باي — MazadPay",
+ "da_intro": "تشرح هذه الصفحة كيف تطلب حذف حسابك في تطبيق <strong>مزاد باي (MazadPay)</strong>، من داخل التطبيق أو من خارجه، وما الذي يُحذف وما الذي نحتفظ به.",
+ "da_toc": "محتويات الصفحة",
+ "da_h1": "الحذف من داخل التطبيق",
+ "da_h2": "طلب الحذف من خارج التطبيق",
+ "da_h3": "ما يمنع الحذف مؤقتًا",
+ "da_h4": "البيانات التي تُحذف",
+ "da_h5": "البيانات التي نحتفظ بها",
+ "da_h6": "حذف بعض بياناتك دون حذف الحساب",
+ "da_h7": "تنبيه أمني",
+ "da_l1a": "افتح التطبيق وسجّل الدخول.",
+ "da_l1b": "اذهب إلى: حسابي ← معلومات الحساب ← حذف الحساب، أو: القائمة ← الإعدادات ← حذف الحساب.",
+ "da_l1c": "أكّد الحذف. يُغلق الحساب فورًا وتنتهي جميع جلسات الدخول.",
+ "da_p2": "إذا لم يعد التطبيق مثبتًا لديك أو لا تستطيع الدخول إلى حسابك:",
+ "da_l2a": "أرسل بريدًا إلكترونيًا إلى <a href=\"mailto:saadmedaly983@gmail.com?subject=طلب حذف حساب\" style=\"color:var(--blue);font-weight:700\" dir=\"ltr\">saadmedaly983@gmail.com</a> بعنوان «طلب حذف حساب»، واذكر فيه رقم الهاتف المسجّل في حسابك.",
+ "da_l2b": "للتأكد من أنك صاحب الحساب، نطلب أن يصلنا الطلب من البريد الإلكتروني المسجّل في حسابك، أو أن تؤكده برسالة واتساب أو مكالمة من رقم الهاتف المسجّل نفسه إلى رقم الدعم <a href=\"https://wa.me/22232816779\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--blue);font-weight:700\" dir=\"ltr\">+222 32 81 67 79</a>.",
+ "da_l2c": "بعد التحقق نحذف الحساب بالطريقة نفسها المتبعة داخل التطبيق، ونخبرك بالنتيجة، أو بما يجب إنهاؤه أولًا إن وُجد التزام مفتوح.",
+ "da_btn": "إرسال طلب الحذف بالبريد",
+ "da_p3": "لا يمكن حذف الحساب ما دام عليه التزام مالي أو مزاد مفتوح:",
+ "da_l3a": "رصيد متبقٍ في المحفظة: اسحبه أولًا.",
+ "da_l3b": "مبلغ تأمين محجوز على مزاد.",
+ "da_l3c": "إيداع قيد المراجعة أو طلب سحب قيد المعالجة.",
+ "da_l3d": "كونك أعلى مزايد في مزاد جارٍ.",
+ "da_l3e": "مزاد فزت به ولم تُكمل دفعه بعد.",
+ "da_l3f": "مزاد نشرته وما زال جاريًا أو بانتظار الموافقة.",
+ "da_p3b": "بعد انتهاء هذه الحالات يمكنك حذف الحساب أو إعادة الطلب.",
+ "da_p4": "عند الحذف تُمحى البيانات التالية أو تُستبدل بقيم مجهولة:",
+ "da_l4a": "الاسم ورقم الهاتف والبريد الإلكتروني.",
+ "da_l4b": "صورة الملف الشخصي.",
+ "da_l4c": "المدينة والعنوان والرمز البريدي وتاريخ الميلاد والجنس.",
+ "da_l4d": "الرمز السري: يُستبدل بقيمة لا يمكن الدخول بها، وتنتهي جميع جلسات الدخول.",
+ "da_l4e": "الإشعارات وإعداداتك والمفضلة ورموز إرسال الإشعارات إلى جهازك.",
+ "da_l4f": "رقم التواصل المكتوب في طلبات المزادات.",
+ "da_p4b": "وتتوقف المزايدة التلقائية، وتُغلق طلبات المزادات والإعلانات التي لم تُراجَع بعد. ويصبح رقم هاتفك متاحًا لإنشاء حساب جديد لاحقًا.",
+ "da_p5": "نحتفظ بالسجلات التالية مفصولة عن بياناتك الشخصية، إذ تبقى مرتبطة بحساب مجهول الهوية:",
+ "da_l5a": "المعاملات المالية: الإيداعات والسحوبات ومدفوعات Bankily وسجل المحفظة.",
+ "da_l5b": "إيصالات الدفع المرفقة بالمعاملات.",
+ "da_l5c": "المزايدات، والمزادات التي نشرتها أو شاركت فيها مع صورها ووصفها.",
+ "da_l5d": "طلبات المزادات السابقة، بدون رقم التواصل.",
+ "da_l5e": "سجلات العمليات الإدارية.",
+ "da_p5b": "نحتفظ بهذه السجلات لأغراض المحاسبة ومعالجة النزاعات ومنع الاحتيال. لم تُحدَّد بعد مدة لحذفها تلقائيًا، وسننشرها في هذه الصفحة عند اعتمادها.",
+ "da_p6": "يمكنك من داخل التطبيق، دون حذف حسابك:",
+ "da_l6a": "تعديل بيانات ملفك الشخصي أو تغيير صورتك.",
+ "da_l6b": "إزالة المزادات من المفضلة.",
+ "da_l6c": "حذف صور طلب مزاد ما زال مسودة أو مرفوضًا.",
+ "da_l6d": "تغيير إعدادات الإشعارات.",
+ "da_p6b": "لحذف بيانات أخرى، راسلنا على البريد أعلاه.",
+ "da_p7": "لن نطلب منك أبدًا رمزك السري (PIN) أو كلمة المرور أو رمز التحقق (OTP) لحذف حسابك. لا تشاركها مع أي شخص، حتى لو قال إنه من فريق مزاد باي.",
+ "ft_delete": "حذف الحساب",
+ "sp_p5b": "يمكنك أيضًا طلب الحذف من خارج التطبيق. التفاصيل في صفحة <a href=\"delete-account.html\" style=\"color:var(--blue);font-weight:700\">حذف الحساب</a>.",
+ "pp_p6b": "لمعرفة طريقة الحذف، وما يُحذف وما نحتفظ به، اطّلع على صفحة <a href=\"delete-account.html\" style=\"color:var(--blue);font-weight:700\">حذف الحساب</a>."
+});
+Object.assign(window.I18N.fr, {
+ "da_eyebrow": "Suppression du compte",
+ "da_title": "Supprimer votre compte MazadPay",
+ "da_intro": "Cette page explique comment demander la suppression de votre compte de l'application <strong>MazadPay (مزاد باي)</strong>, depuis l'application ou en dehors, et ce qui est supprimé ou conservé.",
+ "da_toc": "Sommaire",
+ "da_h1": "Dans l'application",
+ "da_h2": "En dehors de l'application",
+ "da_h3": "Ce qui empêche temporairement la suppression",
+ "da_h4": "Données supprimées",
+ "da_h5": "Données conservées",
+ "da_h6": "Supprimer certaines données sans supprimer le compte",
+ "da_h7": "Avertissement de sécurité",
+ "da_l1a": "Ouvrez l'application et connectez-vous.",
+ "da_l1b": "Allez dans : Mon Compte → Informations du compte → Supprimer le compte, ou : Menu → Paramètres → Supprimer le compte.",
+ "da_l1c": "Confirmez. Le compte est fermé immédiatement et toutes les sessions sont déconnectées.",
+ "da_p2": "Si l'application n'est plus installée ou si vous ne pouvez plus vous connecter :",
+ "da_l2a": "Envoyez un e-mail à <a href=\"mailto:saadmedaly983@gmail.com?subject=Demande de suppression de compte\" style=\"color:var(--blue);font-weight:700\">saadmedaly983@gmail.com</a> avec pour objet « Demande de suppression de compte », en indiquant le numéro de téléphone de votre compte.",
+ "da_l2b": "Pour vérifier que vous êtes le titulaire du compte, la demande doit venir de l'adresse e-mail enregistrée sur votre compte, ou être confirmée par un message WhatsApp ou un appel depuis le numéro de téléphone enregistré vers le support <a href=\"https://wa.me/22232816779\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--blue);font-weight:700\" dir=\"ltr\">+222 32 81 67 79</a>.",
+ "da_l2c": "Après vérification, nous supprimons le compte exactement comme depuis l'application, puis nous vous informons du résultat ou de ce qui doit d'abord être réglé.",
+ "da_btn": "Envoyer la demande par e-mail",
+ "da_p3": "Le compte ne peut pas être supprimé tant qu'il reste une obligation financière ou une enchère ouverte :",
+ "da_l3a": "Un solde dans le portefeuille : retirez-le d'abord.",
+ "da_l3b": "Une caution bloquée sur une enchère.",
+ "da_l3c": "Un dépôt en cours de vérification ou un retrait en cours de traitement.",
+ "da_l3d": "Vous êtes le meilleur enchérisseur d'une enchère en cours.",
+ "da_l3e": "Une enchère remportée dont le paiement n'est pas terminé.",
+ "da_l3f": "Une de vos enchères est en cours ou en attente de validation.",
+ "da_p3b": "Une fois ces situations réglées, vous pouvez supprimer le compte ou renouveler la demande.",
+ "da_p4": "Lors de la suppression, les données suivantes sont effacées ou remplacées par des valeurs anonymes :",
+ "da_l4a": "Nom, numéro de téléphone et adresse e-mail.",
+ "da_l4b": "Photo de profil.",
+ "da_l4c": "Ville, adresse, code postal, date de naissance et genre.",
+ "da_l4d": "Code secret : remplacé par une valeur inutilisable ; toutes les sessions sont fermées.",
+ "da_l4e": "Notifications, paramètres, favoris et jetons d'envoi des notifications vers votre appareil.",
+ "da_l4f": "Le numéro de contact saisi dans les demandes d'enchère.",
+ "da_p4b": "Les enchères automatiques sont arrêtées et les demandes d'enchère ou de bannière non encore examinées sont clôturées. Votre numéro pourra servir à créer un nouveau compte plus tard.",
+ "da_p5": "Nous conservons les enregistrements suivants, séparés de vos données personnelles : ils restent rattachés à un compte anonyme.",
+ "da_l5a": "Transactions financières : dépôts, retraits, paiements Bankily et historique du portefeuille.",
+ "da_l5b": "Reçus de paiement joints aux transactions.",
+ "da_l5c": "Enchères placées, et enchères publiées ou suivies, avec leurs photos et descriptions.",
+ "da_l5d": "Anciennes demandes d'enchère, sans le numéro de contact.",
+ "da_l5e": "Journaux des opérations d'administration.",
+ "da_p5b": "Ces enregistrements sont conservés pour la comptabilité, le traitement des litiges et la prévention de la fraude. Aucune durée de suppression automatique n'est encore fixée ; elle sera publiée sur cette page dès qu'elle sera arrêtée.",
+ "da_p6": "Dans l'application, sans supprimer votre compte, vous pouvez :",
+ "da_l6a": "Modifier les informations de votre profil ou changer votre photo.",
+ "da_l6b": "Retirer des enchères de vos favoris.",
+ "da_l6c": "Supprimer les photos d'une demande d'enchère en brouillon ou refusée.",
+ "da_l6d": "Modifier vos préférences de notification.",
+ "da_p6b": "Pour supprimer d'autres données, écrivez-nous à l'adresse ci-dessus.",
+ "da_p7": "Nous ne vous demanderons jamais votre code secret (PIN), votre mot de passe ou un code de vérification (OTP) pour supprimer votre compte. Ne les communiquez à personne, même à quelqu'un qui se présente comme membre de l'équipe MazadPay.",
+ "ft_delete": "Supprimer le compte",
+ "sp_p5b": "Vous pouvez aussi demander la suppression en dehors de l'application : voir la page <a href=\"delete-account.html\" style=\"color:var(--blue);font-weight:700\">Suppression du compte</a>.",
+ "pp_p6b": "Pour la marche à suivre et les données supprimées ou conservées, consultez la page <a href=\"delete-account.html\" style=\"color:var(--blue);font-weight:700\">Suppression du compte</a>."
+});
+/* English covers only the pages whose <html> lists "en" in data-langs. */
+window.I18N.en = {
+ "dir": "ltr",
+ "label": "AR",
+ "tb_loc": "Nouakchott, Mauritania",
+ "tb_support": "WhatsApp support",
+ "tb_company": "Company",
+ "tb_support_col": "Support",
+ "sc_all": "All categories",
+ "search_ph": "Search cars, property, electronics...",
+ "search_btn": "Search",
+ "nav_home": "Home",
+ "nav_auctions": "Auctions",
+ "cat_eyebrow": "Categories",
+ "nav_services": "Services",
+ "nav_how": "How it works",
+ "nav_security": "Security",
+ "nav_contact": "Contact",
+ "nav_download": "Download the app",
+ "lg_back": "Back to home",
+ "ft_services": "Services",
+ "ct_email_l": "Email",
+ "ft_c3": "Legal",
+ "ft_privacy": "Privacy policy",
+ "ft_terms": "Terms and conditions",
+ "ft_rights": "All rights reserved.",
+ "ft_made": "Made in Nouakchott, Mauritania",
+ "ft_tagline": "The first digital auction app in Mauritania, combining secure auctions, local payment and integrated delivery services.",
+ "da_eyebrow": "Account deletion",
+ "da_title": "Delete your MazadPay account",
+ "da_intro": "This page explains how to request deletion of your account in the <strong>MazadPay (مزاد باي)</strong> app, from inside the app or without it, and what is deleted or kept.",
+ "da_toc": "On this page",
+ "da_h1": "In the app",
+ "da_h2": "Without the app",
+ "da_h3": "What temporarily prevents deletion",
+ "da_h4": "Data that is deleted",
+ "da_h5": "Data that is kept",
+ "da_h6": "Delete some data without deleting the account",
+ "da_h7": "Security warning",
+ "da_l1a": "Open the app and sign in.",
+ "da_l1b": "Go to: My Account → Account Information → Delete account, or: Menu → Settings → Delete account.",
+ "da_l1c": "Confirm. The account is closed at once and every session is signed out.",
+ "da_p2": "If the app is no longer installed or you cannot sign in:",
+ "da_l2a": "Email <a href=\"mailto:saadmedaly983@gmail.com?subject=Account deletion request\" style=\"color:var(--blue);font-weight:700\">saadmedaly983@gmail.com</a> with the subject \"Account deletion request\", and include the phone number registered on your account.",
+ "da_l2b": "To confirm you own the account, the request must come from the email address registered on your account, or be confirmed by a WhatsApp message or call from the registered phone number to support at <a href=\"https://wa.me/22232816779\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--blue);font-weight:700\" dir=\"ltr\">+222 32 81 67 79</a>.",
+ "da_l2c": "Once verified, we delete the account exactly as the app does, and tell you the result, or what must be settled first.",
+ "da_btn": "Send the request by email",
+ "da_p3": "The account cannot be deleted while a financial obligation or an auction is still open:",
+ "da_l3a": "A balance in your wallet: withdraw it first.",
+ "da_l3b": "An insurance amount held on an auction.",
+ "da_l3c": "A deposit under review or a withdrawal being processed.",
+ "da_l3d": "You are the highest bidder on a live auction.",
+ "da_l3e": "An auction you won that is not yet paid.",
+ "da_l3f": "An auction you listed that is live or awaiting approval.",
+ "da_p3b": "Once these are settled, you can delete the account or send the request again.",
+ "da_p4": "On deletion, the following data is erased or replaced with anonymous values:",
+ "da_l4a": "Name, phone number and email address.",
+ "da_l4b": "Profile picture.",
+ "da_l4c": "City, address, postal code, date of birth and gender.",
+ "da_l4d": "Secret code: replaced with an unusable value; every session is signed out.",
+ "da_l4e": "Notifications, settings, favorites and the tokens used to send notifications to your device.",
+ "da_l4f": "The contact phone number entered on auction requests.",
+ "da_p4b": "Automatic bidding stops, and auction or banner requests not yet reviewed are closed. Your phone number can be used to create a new account later.",
+ "da_p5": "We keep the following records, separated from your personal data: they stay linked to an anonymous account.",
+ "da_l5a": "Financial transactions: deposits, withdrawals, Bankily payments and wallet history.",
+ "da_l5b": "Payment receipts attached to transactions.",
+ "da_l5c": "Bids, and auctions you listed or took part in, with their photos and descriptions.",
+ "da_l5d": "Past auction requests, without the contact phone number.",
+ "da_l5e": "Records of administrative operations.",
+ "da_p5b": "We keep these records for accounting, dispute handling and fraud prevention. No automatic deletion period has been set yet; it will be published on this page once decided.",
+ "da_p6": "In the app, without deleting your account, you can:",
+ "da_l6a": "Edit your profile details or change your picture.",
+ "da_l6b": "Remove auctions from your favorites.",
+ "da_l6c": "Delete the photos of an auction request that is a draft or was rejected.",
+ "da_l6d": "Change your notification settings.",
+ "da_p6b": "To delete other data, email us at the address above.",
+ "da_p7": "We will never ask for your secret code (PIN), password or verification code (OTP) to delete your account. Do not share them with anyone, even someone who says they are from the MazadPay team.",
+ "ft_delete": "Delete account"
+};
+
 /* ---- engine ---- */
 (function () {
   const KEY = "mazadpay_lang";
@@ -425,14 +614,23 @@ window.I18N = {
       const k = el.getAttribute("data-i18n-aria");
       if (dict[k] != null) el.setAttribute("aria-label", dict[k]);
     });
-    document.querySelectorAll(".lang-label").forEach(el => el.textContent = dict.label);
+    const next = nextLang(lang);
+    document.querySelectorAll(".lang-label").forEach(el => el.textContent = next.toUpperCase());
     try { localStorage.setItem(KEY, lang); } catch (e) {}
     window.__lang = lang;
   }
+  // Languages this page offers: <html data-langs="ar fr en">; ar and fr by default.
+  function langs() {
+    const l = (document.documentElement.getAttribute("data-langs") || "ar fr").split(/\s+/);
+    return l.filter(x => window.I18N[x]);
+  }
+  function nextLang(lang) { const l = langs(); return l[(l.indexOf(lang) + 1) % l.length]; }
   window.setLang = apply;
-  window.toggleLang = function () { apply((window.__lang === "ar") ? "fr" : "ar"); };
+  window.toggleLang = function () { apply(nextLang(window.__lang)); };
   let init = "ar";
   try { const s = localStorage.getItem(KEY); if (s) init = s; } catch (e) {}
+  // English chosen on a page that offers it: pages without English show French.
+  if (langs().indexOf(init) < 0) init = (init === "en" && langs().indexOf("fr") >= 0) ? "fr" : "ar";
   window.__initLang = init;
   document.addEventListener("DOMContentLoaded", () => apply(init));
 })();
