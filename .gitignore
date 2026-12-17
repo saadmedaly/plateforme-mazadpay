@@ -26,3 +26,6 @@ npm-debug.log*
 # Build output (if tooling added later)
 dist/
 node_modules/
+
+# Local review captures
+tooling/screenshots/

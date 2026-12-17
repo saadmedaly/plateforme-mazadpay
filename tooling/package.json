@@ -1,0 +1,8 @@
+{
+  "name": "mazadpay-site-tooling",
+  "private": true,
+  "description": "Builds js/scene.js. The site itself needs no build.",
+  "type": "module",
+  "scripts": { "build": "esbuild src/scene.js --bundle --minify --format=esm --target=es2021 --legal-comments=eof --outfile=../js/scene.js" },
+  "devDependencies": { "esbuild": "0.28.2", "three": "0.187.0" }
+}
