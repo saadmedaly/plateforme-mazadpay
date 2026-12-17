@@ -1,7 +1,8 @@
 /* MazadPay — homepage behaviour. Works without WebGL; the 3D scene is an addition
    that loads after the page is readable. */
-import { STORE, playUrl } from "./store-config.js?v=14";
-import { SCREENS, drawScreen } from "./screens.js?v=14";
+import { applyWebsite } from "./website.js?v=cms1";
+import { STORE, SCREENSHOTS, playUrl } from "./store-config.js?v=14";
+import { SCREENS, drawScreen } from "./screens.js?v=cms1";
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement, lang = () => window.__lang || "ar";
@@ -136,4 +137,8 @@ function init() {
   const go = () => (window.requestIdleCallback || (f => setTimeout(f, 200)))(start3d, { timeout: 1500 });
   document.readyState === "complete" ? go() : addEventListener("load", go, { once: true });
 }
-init();
+fetch("/api/website", { signal: globalThis.AbortSignal?.timeout?.(1800) })
+  .then(r => r.ok ? r.json() : null)
+  .then(data => { if (data) applyWebsite(data, STORE, SCREENSHOTS); })
+  .catch(() => { /* Static content remains available. */ })
+  .finally(init);

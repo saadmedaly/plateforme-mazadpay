@@ -7,6 +7,7 @@ import { SCREENSHOTS } from "./store-config.js?v=14";
 export const W = 674, H = 1536;
 export const SCREENS = Object.keys(SCREENSHOTS);
 
+const originals = { ...SCREENSHOTS };
 const images = {};
 function image(src) {
   return images[src] || (images[src] = new Promise((res, rej) => {
@@ -18,7 +19,7 @@ function image(src) {
 }
 
 export async function drawScreen(canvas, id) {
-  const im = await image(SCREENSHOTS[id]);
+  const im = await image(SCREENSHOTS[id]).catch(() => image(originals[id]));
   canvas.width = W; canvas.height = H;
   canvas.getContext("2d").drawImage(im, 0, 0, W, H);
   return canvas;
