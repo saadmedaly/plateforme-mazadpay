@@ -1,7 +1,7 @@
 /* MazadPay — homepage behaviour. Works without WebGL; the 3D scene is an addition
    that loads after the page is readable. */
-import { STORE, playUrl } from "./store-config.js";
-import { SCREENS, drawScreen } from "./screens.js";
+import { STORE, playUrl } from "./store-config.js?v=14";
+import { SCREENS, drawScreen } from "./screens.js?v=14";
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement, lang = () => window.__lang || "ar";
@@ -43,7 +43,7 @@ function light() {
 const flat = () => Promise.all($$("canvas[data-screen]").map(c => drawScreen(c, c.dataset.live != null ? SCREENS[shown] : c.dataset.screen))).catch(() => {});
 function fallback() {
   root.classList.remove("has-3d", "wait-3d"); root.classList.add("no-3d");
-  const p = $("[data-poster]"); if (p) p.src = "assets/img/hero-" + root.dir + ".webp";
+  const p = $("[data-poster]"); if (p) p.src = "assets/img/hero-" + root.dir + ".webp?v=14";
   flat();
 }
 function capable() {
@@ -61,7 +61,7 @@ async function start3d() {
     const [m, canvases] = await Promise.all([import("./scene.js" + new URL(import.meta.url).search), draw()]);
     const at = root.dir;
     scene = await m.createScene({
-      canvas: $("#scene"), screens: canvases, rtl: root.dir === "rtl", mark: "assets/img/mark-light.webp", grip: $(".app__grip"),
+      canvas: $("#scene"), screens: canvases, rtl: root.dir === "rtl", mark: "assets/img/mark-light.webp?v=14", grip: $(".app__grip"),
       sections: () => $$("[data-stop]").map(el => ({ el, name: el.dataset.stop })),
       onFail: () => { scene = null; fallback(); }
     });
