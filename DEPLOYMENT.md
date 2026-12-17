@@ -1,6 +1,6 @@
 # MazadPay — دليل النشر
 
-**نوع المشروع:** Static HTML + CSS + JavaScript — لا build، لا backend، لا dependencies.
+**نوع المشروع:** Static HTML + CSS + JavaScript — لا build عند النشر. يوجد Pages Function واحد لفحص App Store.
 
 ---
 
@@ -84,11 +84,10 @@ https://www.mazadpay.com/
 
 | العنصر | الحالة |
 |--------|--------|
-| APK | غير جاهز — modal "قريباً" |
-| Google Play | معطّل حتى نشر التطبيق |
-| Facebook / Instagram | غير مفعّلة — badge "قريباً" |
-| Contact Form | Front-end فقط — لا يرسل بيانات |
-| Search Bar | Front-end فقط |
+| Google Play | منشور: `com.mezadpay.app.mezad_pay` |
+| App Store | قريبًا. يتفعّل الزر تلقائيًا عند النشر في موريتانيا (`com.mezadpay.app.mezadPay`) |
+| `/api/ios-status` | Pages Function من مجلد `functions/`، ضمن الحد المجاني |
+| التواصل | واتساب وهاتف وبريد مباشرة، بلا نموذج |
 
 ---
 
@@ -103,4 +102,4 @@ https://www.mazadpay.com/
 
 ---
 
-*آخر تحديث: 2026-06-05*
+*آخر تحديث: 2026-12-17*

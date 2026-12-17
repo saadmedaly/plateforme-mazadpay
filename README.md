@@ -3,7 +3,7 @@
 موقع تعريفي احترافي لمنصة **MazadPay / مزاد باي** — أول منصة مزادات رقمية في موريتانيا.
 
 **نوع المشروع:** Static HTML + CSS + JavaScript — بدون أي إطار عمل، بدون backend.
-**اللغات المدعومة:** العربية (RTL) والفرنسية (LTR) مع تبديل لغة فوري.
+**اللغات المدعومة:** العربية (RTL) والفرنسية والإنجليزية (LTR). الخصوصية والشروط بالعربية والفرنسية فقط.
 
 ---
 
@@ -16,7 +16,11 @@ python -m http.server 5500
 
 ثم افتح: `http://localhost:5500`
 
-> يحتاج اتصال إنترنت لتحميل خط Cairo من Google Fonts.
+لتجربة ترويسات الأمان (CSP) وفحص App Store محليًا كما في الإنتاج:
+
+```bash
+node tooling/serve.mjs 5500
+```
 
 ---
 
@@ -50,40 +54,41 @@ python -m http.server 5500
 ## بنية الملفات
 
 ```
-plateforme-mazadpay/
-├── index.html              ← الصفحة الرئيسية
-├── privacy.html            ← سياسة الخصوصية
-├── terms.html              ← الشروط والأحكام
-├── _redirects              ← Cloudflare Pages (معطّل — بدون redirects نشطة)
-├── _headers                ← Security headers + Cache headers
-├── robots.txt              ← SEO
-├── sitemap.xml             ← SEO
-├── .gitignore
-├── README.md
-├── DEPLOYMENT.md
-├── QA-CHECKLIST.md         ← قائمة فحص قبل كل نشر
-├── css/
-│   ├── styles.css          ← Foundation: variables, header, footer, buttons
-│   └── home.css            ← Home components: hero, cards, timeline, security
-├── js/
-│   ├── i18n.js             ← Translations (AR/FR) + language engine
-│   └── main.js             ← Interactions: menu, modal, reveals, countdowns
-└── assets/
-    ├── mazadpay-logo.png
-    └── mazadpay-logo-transparent.png
+index.html                 الصفحة الرئيسية
+privacy.html · privacy-policy.html · terms.html · support.html · delete-account.html
+_headers · _redirects · robots.txt · sitemap.xml
+css/site.css               أنماط كل الصفحات
+js/store-config.js         معرّفات المتاجر + صور الشاشات الحقيقية (المصدر الوحيد)
+js/i18n.js                 نصوص مشتركة + محرك اللغات   (?lang=fr يفتح الصفحة بالفرنسية)
+js/home-i18n.js            نصوص الصفحة الرئيسية
+js/privacy-i18n.js · js/terms-i18n.js
+js/main.js                 الترويسة والقائمة واللغات
+js/home.js                 سلوك الصفحة الرئيسية
+js/screens.js              صور التطبيق الحقيقية على الهاتف
+js/scene.js                مشهد Three.js (ملف ناتج، مصدره tooling/src/scene.js)
+js/delete-account.js       حذف الحساب
+functions/api/ios-status.js  فحص نشر التطبيق على App Store (Cloudflare Pages Function)
+assets/app                 صور شاشات التطبيق
+assets/img · assets/fonts
+tooling/                   بناء المشهد والخادم المحلي
 ```
 
----
+## المتاجر وصور التطبيق
+
+كلها في `js/store-config.js`:
+
+- **Google Play:** `com.mezadpay.app.mezad_pay`. كل أزرار التحميل تفتح صفحته مباشرة.
+- **App Store:** `com.mezadpay.app.mezadPay`. يسأل الموقع Apple عن متجر موريتانيا، ويتفعّل الزر وحده يوم النشر (خلال ساعة تقريبًا).
+- **الشاشات:** `SCREENSHOTS`، صور حقيقية 674×1536 في `assets/app/`. لتحديث شاشة استبدل ملفها بالمقاس نفسه.
 
 ## الهوية البصرية
 
 | العنصر | القيمة |
 |--------|--------|
-| الأزرق الأساسي | `#2563EB` |
-| الكحلي (النصوص) | `#0B1B3B` |
-| الرمادي الثانوي | `#F5F7FB` |
-| الأخضر (الثقة فقط) | `#15A35A` |
-| الخط | Cairo (Google Fonts) |
+| الخلفية | `#05070A` · `#0D1117` |
+| النص | `#FFFFFF` · `#A1A1AA` |
+| أزرق الشعار | `#0C58D4` (ونفس اللون أفتح للنص: `#7FAEFF`) |
+| الخط | IBM Plex Sans Arabic، مستضاف محليًا |
 
 ---
 
@@ -93,8 +98,8 @@ plateforme-mazadpay/
   استخدم دائماً `privacy.html` و`terms.html`.
 - **لا تضف SPA fallback** في `_redirects` (`/* /index.html 200`) — المشروع Static وليس SPA.
 - **لا تضع أسرار أو `.env`** داخل الكود أو الـ repository.
-- **نموذج التواصل والبحث** واجهة أمامية فقط — لا يرسلان بيانات.
-- **APK وGoogle Play** غير نشطين حتى إطلاق التطبيق الرسمي.
+- **روابط المتاجر** كلها في `js/store-config.js` فقط. لا تكتب فيه معرّفًا غير مؤكد.
+- **لا تضع سكربتًا مضمّنًا** في الصفحات: سياسة CSP تحجبه.
 
 ---
 

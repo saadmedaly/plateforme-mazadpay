@@ -13,15 +13,15 @@
 
 ## الشعار والصور
 
-- [ ] شعار الهيدر يظهر (`mazadpay-logo-transparent.png`)
-- [ ] شعار الفوتر يظهر (`mazadpay-logo.png`)
+- [ ] شعار الهيدر يظهر (`assets/img/logo-light.webp`)
+- [ ] شعار الفوتر يظهر (`assets/img/logo-light.webp`)
 - [ ] لا توجد صور مكسورة (broken images)
 - [ ] favicon يظهر في تاب المتصفح
 
 ## CSS والتصميم
 
-- [ ] خط Cairo يُحمَّل بشكل صحيح
-- [ ] الألوان متناسقة (Blue #2563EB، Navy #0B1B3B)
+- [ ] الخط IBM Plex Sans Arabic يُحمَّل من `assets/fonts`
+- [ ] الألوان متناسقة (خلفية `#05070A`، أزرق الشعار `#0C58D4`)
 - [ ] لا تداخل بين العناصر
 - [ ] Hero section يظهر بشكل صحيح
 - [ ] Cards لا تتداخل
@@ -32,15 +32,14 @@
 - [ ] لا توجد `console.warn` مهمة
 - [ ] `window.I18N` موجود ومحمّل
 - [ ] `window.toggleLang` يعمل
-- [ ] countdown timers تعمل
+- [ ] المشهد ثلاثي الأبعاد يعمل، ويظهر البديل مع «تقليل الحركة» أو بدون WebGL
 
 ## Mobile Menu
 
-- [ ] زر Burger يظهر على الشاشات الصغيرة (أقل من 920px)
+- [ ] زر Burger يظهر على الشاشات الصغيرة (أقل من 1000px)
 - [ ] القائمة تنفتح وتنغلق بضغطة واحدة
 - [ ] `aria-expanded` يتغيّر بشكل صحيح
 - [ ] الضغط على Escape يغلق القائمة
-- [ ] الضغط خارج القائمة يغلقها
 
 ## RTL والعربية
 
@@ -60,25 +59,23 @@
 
 ## Language Toggle
 
-- [ ] زر FR/AR يبدّل اللغة
+- [ ] أزرار ع / FR / EN تبدّل اللغة
 - [ ] كل النصوص تتغيّر عند التبديل
 - [ ] الاتجاه (RTL/LTR) يتغيّر
 - [ ] اختيار اللغة يُحفظ في localStorage
 
-## APK Modal
+## المتاجر
 
-- [ ] زر "تحميل التطبيق" يفتح الـ modal
-- [ ] زر "زايد الآن" على البطاقات يفتح الـ modal
-- [ ] زر الإغلاق يعمل
-- [ ] Escape يغلق الـ modal
-- [ ] الضغط خارج الـ modal يغلقه
+- [ ] `js/store-config.js` فيه اسم الحزمة الصحيح من Play Console
+- [ ] زر Google Play يفتح تطبيق MazadPay نفسه (توجد تطبيقات بأسماء مشابهة)
+- [ ] زر App Store يعرض «قريبًا» إلى أن يُنشر التطبيق
 
 ## الروابط
 
 - [ ] جميع روابط Navbar تعمل (scroll إلى الأقسام)
 - [ ] `privacy.html` يفتح بشكل صحيح (ليس `/privacy`)
 - [ ] `terms.html` يفتح بشكل صحيح (ليس `/terms`)
-- [ ] رابط واتساب يفتح (`https://wa.me/22232816779`)
+- [ ] رابط واتساب يفتح (`https://wa.me/22222224667`)
 - [ ] رابط البريد الإلكتروني يعمل (`mailto:`)
 - [ ] رابط الهاتف يعمل (`tel:`)
 
@@ -125,13 +122,13 @@
 - [ ] `https://mazadpay.com/sitemap.xml` تفتح بـ 200
 - [ ] الشعار ظاهر في الهيدر والفوتر
 - [ ] CSS يُحمَّل بشكل صحيح (لا تصميم مكسور)
-- [ ] خط Cairo يظهر (Google Fonts)
-- [ ] JavaScript يعمل (modal يفتح، language toggle يعمل)
-- [ ] زر "تحميل التطبيق" يفتح modal "قريباً"
-- [ ] زر "زايد الآن" يفتح modal "قريباً"
+- [ ] الخط يظهر
+- [ ] JavaScript يعمل (تبديل اللغة والشاشات)
+- [ ] زر Google Play يفتح صفحة التطبيق الصحيحة
+- [ ] `/api/ios-status` يجيب بـ JSON، وزر App Store يطابق حالة النشر
 - [ ] FAQ يعمل (accordion يفتح ويغلق)
 - [ ] Mobile menu يعمل على الهاتف
-- [ ] Language toggle AR/FR يعمل وتتغيّر النصوص
+- [ ] تبديل اللغة AR/FR/EN يعمل وتتغيّر النصوص
 - [ ] لا redirect loop على `/privacy.html` أو `/terms.html`
 - [ ] Security headers موجودة (CSP، X-Frame-Options…)
 - [ ] `script-src` لا يحتوي على `unsafe-inline`

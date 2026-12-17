@@ -80,9 +80,9 @@ R2_PUBLIC_URL=https://media.mazadpay.com
 **الهدف:** ربط التطبيق بالـ API وإطلاقه رسمياً.
 
 - [ ] ربط التطبيق بـ `api.mazadpay.com`
-- [ ] APK حقيقي قابل للتحميل من الموقع
-- [ ] نشر على Google Play Store
-- [ ] تحديث زر التحميل في الموقع (إزالة modal "قريباً")
+- [x] نشر على Google Play Store
+- [x] إزالة APK وmodal "قريباً" من الموقع
+- [x] إدخال اسم الحزمة ومعرّف Apple في `js/store-config.js`
 - [ ] تحديث QR code بالرابط الحقيقي
 - [ ] مراجعة قانونية لـ `privacy.html` و`terms.html` قبل الإطلاق الرسمي
 
