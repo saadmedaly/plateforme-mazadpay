@@ -15,11 +15,11 @@ export const STORE = {
 /* Real application screenshots, 674 x 1536. The order is the order of the buttons in the
    "application" section and the screen numbers in tooling/src/scene.js (s: 0, 1, 2...). */
 export const SCREENSHOTS = {
-  home: "assets/app/home.webp",
-  hilux: "assets/app/hilux.webp",
-  iphone: "assets/app/iphone.webp",
-  create: "assets/app/create.webp",
-  deposit: "assets/app/deposit.webp"
+  home: "assets/app/home.webp?v=14",
+  hilux: "assets/app/hilux.webp?v=14",
+  iphone: "assets/app/iphone.webp?v=14",
+  create: "assets/app/create.webp?v=14",
+  deposit: "assets/app/deposit.webp?v=14"
 };
 
 export const playUrl = () => "https://play.google.com/store/apps/details?id=" + STORE.googlePlayPackage;

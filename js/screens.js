@@ -2,7 +2,7 @@
    Each one is put on a canvas: a texture for the 3D phone, and the picture itself on the
    flat phone used without WebGL. The phone glass has the same 674 x 1536 proportions,
    so nothing is stretched or cropped. */
-import { SCREENSHOTS } from "./store-config.js";
+import { SCREENSHOTS } from "./store-config.js?v=14";
 
 export const W = 674, H = 1536;
 export const SCREENS = Object.keys(SCREENSHOTS);
