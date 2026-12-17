@@ -137,8 +137,19 @@ function init() {
   const go = () => (window.requestIdleCallback || (f => setTimeout(f, 200)))(start3d, { timeout: 1500 });
   document.readyState === "complete" ? go() : addEventListener("load", go, { once: true });
 }
-fetch("/api/website", { signal: globalThis.AbortSignal?.timeout?.(1800) })
-  .then(r => r.ok ? r.json() : null)
+async function loadWebsite() {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), attempt ? 3000 : 4500);
+    try {
+      const response = await fetch("/api/website", { cache: "no-store", signal: controller.signal });
+      if (response.ok) return await response.json();
+    } catch { /* Retry a temporary connection failure once. */ }
+    finally { clearTimeout(timer); }
+  }
+  return null;
+}
+loadWebsite()
   .then(data => { if (data) applyWebsite(data, STORE, SCREENSHOTS); })
-  .catch(() => { /* Static content remains available. */ })
+  .catch(error => console.warn("Website content unavailable", error.name))
   .finally(init);
